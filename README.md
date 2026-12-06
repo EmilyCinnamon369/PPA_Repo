@@ -44,4 +44,11 @@ Scrum Master / UI: Jaylen Green – Manages project progress and designs wirefra
 
 Database Developer / Backend: Holden Kravitz – Develops backend functionality and verifies CRUD persistence. Maintains the MySQL database.
 
+
+
+AI USAGE DISCLAIMER: AI was used to format and review code. All code was manually reviewed by a team member after being modified by AI.
+All comments are written by team members.
+
+
+
 <img width="1143" height="246" alt="image" src="https://github.com/user-attachments/assets/0d9e6d22-7c86-4af6-86f2-07f6db847322" />
