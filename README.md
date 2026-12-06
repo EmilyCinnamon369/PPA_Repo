@@ -46,7 +46,8 @@ Database Developer / Backend: Holden Kravitz – Develops backend functionality 
 
 
 
-AI USAGE DISCLAIMER: AI was used to format code, and was manually verified during use.
+AI USAGE DISCLAIMER: AI was used to format and review code. All code was manually reviewed by a team member after being modified by AI.
+All comments are written by team members.
 
 
 
