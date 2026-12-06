@@ -18,7 +18,7 @@ public class Puppy {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY) // for SQL key stuff
 
-    private int id;
+    private long id;
 
     private String name;
 
@@ -35,7 +35,7 @@ public class Puppy {
 
     }
 
-    public Puppy(int id, String name, int age, String color, String breed, String gender) {
+    public Puppy(long id, String name, int age, String color, String breed, String gender) {
         this.id = id;
         this.name = name;
         this.age = age;
@@ -45,11 +45,11 @@ public class Puppy {
     }
 
     // ID
-    public int getId() {
+    public long getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(long id) {
         this.id = id;
     }
 

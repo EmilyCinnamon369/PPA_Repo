@@ -5,8 +5,9 @@
 
 package com.ppa.enterprise.service;
 
-import com.ppa.enterprise.model.Puppy;
 import java.util.List;
+
+import com.ppa.enterprise.model.Puppy;
 
 public interface PuppyService {
 
@@ -14,7 +15,7 @@ public interface PuppyService {
 
     void savePuppy(Puppy puppy); // adds a puppy object to the earlier created Puppy list
 
-    Puppy getPuppyById(int id); // returns a puppy from the list that matches the input ID
+    Puppy getPuppyById(long id); // returns a puppy from the list that matches the input ID
 
-    void deletePuppy(int id); // deletes the ID's associated puppy from the list
+    void deletePuppy(long id); // deletes the ID's associated puppy from the list
 }

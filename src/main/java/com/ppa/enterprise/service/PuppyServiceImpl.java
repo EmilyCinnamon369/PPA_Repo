@@ -6,10 +6,12 @@
 
 package com.ppa.enterprise.service;
 
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
 import com.ppa.enterprise.model.Puppy;
 import com.ppa.enterprise.repository.PuppyRepository;
-import org.springframework.stereotype.Service;
-import java.util.List;
 
 @Service
 public class PuppyServiceImpl implements PuppyService {
@@ -31,13 +33,13 @@ public class PuppyServiceImpl implements PuppyService {
         }
 
         @Override
-        public Puppy getPuppyById(int id) { // returns the puppy whose ID was called - alternatively, returns an error message.
+        public Puppy getPuppyById(long id) { // returns the puppy whose ID was called - alternatively, returns an error message.
             return puppyRepository.findById(id)
                     .orElseThrow(() -> new IllegalArgumentException("Invalid puppy id: " + id));
         }
 
         @Override
-        public void deletePuppy(int id) { // deletes a puppy entry
+        public void deletePuppy(long id) { // deletes a puppy entry
             puppyRepository.deleteById(id);
         }
 }
