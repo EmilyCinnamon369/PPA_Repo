@@ -5,11 +5,16 @@
         
 package com.ppa.enterprise.controller;
 
-import com.ppa.enterprise.model.Puppy;
-import com.ppa.enterprise.service.PuppyService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import com.ppa.enterprise.model.Puppy;
+import com.ppa.enterprise.service.PuppyService;
 
 @Controller
 @RequestMapping("/puppies")
@@ -40,13 +45,13 @@ public class PuppyController {
     }
 
     @GetMapping("/showFormForUpdate") // update entry
-    public String showFormForUpdate(@RequestParam("puppyId") int theId, Model theModel) {
+    public String showFormForUpdate(@RequestParam("puppyId") long theId, Model theModel) {
         theModel.addAttribute("puppy", puppyService.getPuppyById(theId));
         return "puppy-form";
     }
 
     @GetMapping("/delete") // delete entry
-    public String deletePuppy(@RequestParam("puppyId") int theId) {
+    public String deletePuppy(@RequestParam("puppyId") long theId) {
         puppyService.deletePuppy(theId);
         return "redirect:/puppies/list";
     }

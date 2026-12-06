@@ -38,8 +38,8 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
-            .authorizeHttpRequests(auth -> auth // only allow access to login page if no authentication is given
-                .requestMatchers("/login", "/css/**", "/js/**").permitAll()
+            .authorizeHttpRequests(auth -> auth // authorizes access to the login page and the error page
+                .requestMatchers("/login", "/error", "/css/**", "/js/**").permitAll()
                 .anyRequest().authenticated()
             )
             .formLogin(form -> form // if login succeeds, the user is taken to the puppy database page

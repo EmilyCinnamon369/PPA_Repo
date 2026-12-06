@@ -19,6 +19,7 @@
     <thead>
     <tr class="bg-info">
         <th>Name</th>
+        <th>Age</th>
         <th>Color</th>
         <th>Breed</th>
         <th>Gender</th>
@@ -29,6 +30,7 @@
     <tr th:each="thePuppy : ${puppies}">
         <td th:text="${thePuppy.name}"></td>
         <td th:text="${thePuppy.color}"></td>
+        <td th:text="${thePuppy.age}"></td>
         <td th:text="${thePuppy.breed}"></td>
         <td th:text="${thePuppy.gender}"></td>
 
