@@ -1,59 +1,53 @@
-package com.ppa.enterprise;
-
+// PUPPYCONTROLLER.JAVA
+// this is the intemediate between the view and the models.
+    // IF ERRORS OCCUR:
+        // check if ints should be replaced with longs
+        
+package com.ppa.enterprise.controller;
 
 import com.ppa.enterprise.model.Puppy;
-import jakarta.annotation.PostConstruct;
+import com.ppa.enterprise.service.PuppyService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-
-import java.util.ArrayList;
-import java.util.List;
+import org.springframework.web.bind.annotation.*;
 
 @Controller
-@RequestMapping("/Puppies")
+@RequestMapping("/puppies")
 public class PuppyController {
 
-    //Upload Puppy Info
-    private List<Puppy> thePuppies;
+    private final PuppyService puppyService;
 
-    @PostConstruct
-    private void loadData(){
-
-        //Create Puppies
-        Puppy pup1 = new Puppy(1,"Petey", "Black", "Yorkie-Poo", "Male");
-        Puppy pup2 = new Puppy(2,"Biggie", "Apricot", "Toy Poodle", "Male");
-        Puppy pup3 = new Puppy(3,"Chili", "Red", "Pomeranian", "Female");
-
-
-        //Create our List
-        thePuppies = new ArrayList<>();
-
-        //Add to our List
-        thePuppies.add(pup1);
-        thePuppies.add(pup2);
-        thePuppies.add(pup3);
-
-
-
-
+    public PuppyController(PuppyService puppyService) {
+        this.puppyService = puppyService;
     }
 
-
-
-
-    //Mapping for "/List"
-    @GetMapping("/list")
-    public String listPuppies(Model theModel){
-
-
-      //Add Puppies to the Model
-        theModel.addAttribute("puppies", thePuppies);
-
-
+    @GetMapping("/list") // read entry
+    public String listPuppies(Model theModel) {
+        theModel.addAttribute("puppies", puppyService.getAllPuppies());
         return "list-puppies";
     }
 
+    @GetMapping("/showNewPuppyForm") // create entry
+    public String showNewPuppyForm(Model theModel) {
+        theModel.addAttribute("puppy", new Puppy());
+        return "puppy-form";
+    }
 
+    @PostMapping("/savePuppy") // save entry
+    public String savePuppy(@ModelAttribute("puppy") Puppy puppy) {
+        puppyService.savePuppy(puppy);
+        return "redirect:/puppies/list";
+    }
+
+    @GetMapping("/showFormForUpdate") // update entry
+    public String showFormForUpdate(@RequestParam("puppyId") int theId, Model theModel) {
+        theModel.addAttribute("puppy", puppyService.getPuppyById(theId));
+        return "puppy-form";
+    }
+
+    @GetMapping("/delete") // delete entry
+    public String deletePuppy(@RequestParam("puppyId") int theId) {
+        puppyService.deletePuppy(theId);
+        return "redirect:/puppies/list";
+    }
 }
