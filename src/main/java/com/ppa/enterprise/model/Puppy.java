@@ -1,3 +1,6 @@
+// PUPPY.JAVA
+// Puppy.java contains the class for puppy objects, including their IDs. names, ages, fur colors, breeds, and genders.
+
 package com.ppa.enterprise.model;
 
 import jakarta.persistence.Entity;
@@ -19,6 +22,8 @@ public class Puppy {
 
     private String name;
 
+    private int age; 
+
     private String color;
 
     private String breed;
@@ -30,14 +35,16 @@ public class Puppy {
 
     }
 
-    public Puppy(int id, String name, String color, String breed, String gender) {
+    public Puppy(int id, String name, int age, String color, String breed, String gender) {
         this.id = id;
         this.name = name;
+        this.age = age;
         this.color = color;
         this.breed = breed;
         this.gender = gender;
     }
 
+    // ID
     public int getId() {
         return id;
     }
@@ -46,6 +53,16 @@ public class Puppy {
         this.id = id;
     }
 
+    // Age
+    public int getAge() {
+        return age;
+    }
+
+    public void setAge(int age) {
+        this.age = age;
+    }
+
+    // Name
     public String getName() {
         return name;
     }
@@ -54,6 +71,7 @@ public class Puppy {
         this.name = name;
     }
 
+    // Color
     public String getColor() {
         return color;
     }
@@ -62,6 +80,7 @@ public class Puppy {
         this.color = color;
     }
 
+    // Breed
     public String getBreed() {
         return breed;
     }
@@ -70,6 +89,7 @@ public class Puppy {
         this.breed = breed;
     }
 
+    // Gender
     public String getGender() {
         return gender;
     }
@@ -83,6 +103,7 @@ public class Puppy {
         return "Puppy{" +
                 "id=" + id +
                 ", name='" + name + '\'' +
+                ", age='" + age + '\'' +
                 ", color='" + color + '\'' +
                 ", breed='" + breed + '\'' +
                 ", gender='" + gender + '\'' +
