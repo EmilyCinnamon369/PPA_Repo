@@ -35,6 +35,7 @@
         <th>Breed</th>
         <th>Gender</th>
         <th></th>
+        <th></th>
     </tr>
     </thead>
 
@@ -45,6 +46,12 @@
         <td th:text="${thePuppy.age}"></td>
         <td th:text="${thePuppy.breed}"></td>
         <td th:text="${thePuppy.gender}"></td>
+
+        <td>
+            <!-- originally based on the last table entry for delete, then replaced with <a>-->
+            <a th:href="@{/puppies/showFormForUpdate(puppyId=${thePuppy.id})}" class="btn btn-warning btn-sm">Update</a>
+        </td>
+
         <td>
             <!-- Corrected version, with confirmation message, correct action formatting, and an id argument-->
             <form th:action="@{/puppies/delete}" method="post" class="d-inline m-0" onsubmit="return confirm('Delete this puppy? This cannot be undone.');">
