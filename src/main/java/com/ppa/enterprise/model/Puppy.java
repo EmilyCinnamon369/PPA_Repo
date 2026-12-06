@@ -1,6 +1,19 @@
 package com.ppa.enterprise.model;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Column;
+
+@Entity
+@Table(name="puppy")
+
 public class Puppy {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY) // for SQL key stuff
 
     private int id;
 
