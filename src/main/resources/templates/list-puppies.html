@@ -34,6 +34,7 @@
         <th>Age</th>
         <th>Breed</th>
         <th>Gender</th>
+        <th></th>
     </tr>
     </thead>
 
@@ -44,7 +45,13 @@
         <td th:text="${thePuppy.age}"></td>
         <td th:text="${thePuppy.breed}"></td>
         <td th:text="${thePuppy.gender}"></td>
-
+        <td>
+            <!-- Corrected version, with confirmation message, correct action formatting, and an id argument-->
+            <form th:action="@{/puppies/delete}" method="post" class="d-inline m-0" onsubmit="return confirm('Delete this puppy? This cannot be undone.');">
+                <input type="hidden" name="puppyId" th:value="${thePuppy.id}"/>
+                <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+            </form>
+        </td>
     </tr>
     </tbody>
 </table>

@@ -17,5 +17,6 @@ public interface PuppyService {
 
     Puppy getPuppyById(long id); // returns a puppy from the list that matches the input ID
 
-    void deletePuppy(long id); // deletes the ID's associated puppy from the list
+    void deletePuppy(Long id); // deletes the ID's associated puppy from the list
+    // corrected the version of long to a non-primitive
 }

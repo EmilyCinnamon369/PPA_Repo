@@ -39,7 +39,7 @@ public class PuppyServiceImpl implements PuppyService {
         }
 
         @Override
-        public void deletePuppy(long id) { // deletes a puppy entry
-            puppyRepository.deleteById(id);
+        public void deletePuppy(Long id) { // deletes a puppy entry
+            puppyRepository.deleteById(id);// corrected primitive long
         }
 }

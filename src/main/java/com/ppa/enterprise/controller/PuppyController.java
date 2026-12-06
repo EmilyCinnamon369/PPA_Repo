@@ -50,8 +50,8 @@ public class PuppyController {
         return "puppy-form";
     }
 
-    @GetMapping("/delete") // delete entry
-    public String deletePuppy(@RequestParam("puppyId") long theId) {
+    @PostMapping("/delete") // delete entry
+    public String deletePuppy(@RequestParam("puppyId") Long theId) {// corrected the primitive long
         puppyService.deletePuppy(theId);
         return "redirect:/puppies/list";
     }
